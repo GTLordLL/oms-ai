@@ -1,0 +1,221 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.card {
+  padding: 2em;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+#app {
+  text-align: center;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* --- 全局 AI 助手悬浮窗样式 --- */
+
+/* --- 1. 悬浮窗形变与基础悬浮样式 (矮胖形仪表盘) --- */
+
+.el-overlay.is-message-box,
+.el-overlay:has(.floating-agent-drawer) {
+  background-color: transparent !important; /* 保持透明背景 */
+  z-index: 2000 !important;
+}
+
+.el-drawer.floating-agent-drawer {
+  pointer-events: auto !important; /* 恢复内部点击 */
+
+  /* 🔥 核心形变：高度减半，定位微调 */
+  height: 45vh !important; /* 从 80vh 减半到 45vh */
+  top: 50vh !important; /* 垂直居中改为固定在 body 中下方，减少压迫感 */
+  transform: translateY(-20%); /* 确保 top 是垂直居中 */
+  right: 20px !important; /* 保持贴右 */
+
+  /* 🔥 核心形变：宽度已经在 Template 里设置了 size="580px" */
+
+  border-radius: 20px !important; /* 更圆润的边角 */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12) !important; /* 更柔和的阴影 */
+  border: 1px solid #e4e7ed !important;
+  background-color: #fff !important;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1) !important;
+  overflow: hidden !important;
+}
+
+/* 2. 内部冗余边距去掉 */
+.floating-agent-drawer .el-drawer__body {
+  padding: 0 !important;
+}
+
+.floating-agent-drawer .el-drawer__header {
+  margin-bottom: 0 !important;
+  padding: 14px 20px !important; /* 增加内边距 */
+  border-bottom: 1px solid #f2f2f2 !important;
+  background: #fbfbfc;
+}
+
+.floating-agent-drawer .el-drawer__title {
+  color: #303133 !important;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* --- 3. Markdown 深层美化与内容显色强制覆盖 --- */
+
+/* 核心颜色变量定义 */
+:root {
+  --agent-bg-assistant: #f4f4f5;
+  --agent-bg-user: #e1f3d8; /* 用户使用浅绿色 */
+  --agent-font-main: #333333; /* 主要文字颜色 */
+  --agent-link-color: #409eff; /* 链接颜色 */
+  --agent-code-color: #ee5d5d; /* 行内代码颜色 */
+}
+
+.floating-agent-drawer .message-item .content-box {
+  line-height: 1.6;
+}
+
+.floating-agent-drawer .message-item.assistant .content-box {
+  background-color: var(--agent-bg-assistant) !important;
+}
+
+.floating-agent-drawer .message-item.user .content-box {
+  background-color: var(--agent-bg-user) !important;
+}
+
+/* 强制 Markdown 具体标签颜色和排版 */
+.floating-agent-drawer .markdown-body {
+  color: var(--agent-font-main) !important;
+  font-size: 14px;
+}
+
+.floating-agent-drawer .markdown-body p,
+.floating-agent-drawer .markdown-body li {
+  color: var(--agent-font-main) !important;
+  margin-bottom: 8px;
+}
+
+.floating-agent-drawer .markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* 链接美化 */
+.floating-agent-drawer .markdown-body a {
+  color: var(--agent-link-color) !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+.floating-agent-drawer .markdown-body a:hover {
+  text-decoration: underline;
+}
+
+/* 标题美化 */
+.floating-agent-drawer .markdown-body h1,
+.floating-agent-drawer .markdown-body h2,
+.floating-agent-drawer .markdown-body h3 {
+  color: #000 !important;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  font-size: 15px; /* 标题不要太大，适应矮窗 */
+}
+
+/* 列表美化 */
+.floating-agent-drawer .markdown-body ul,
+.floating-agent-drawer .markdown-body ol {
+  padding-left: 1.5em;
+  margin-bottom: 8px;
+  color: var(--font-color-main) !important;
+}
+
+/* 行内代码美化 */
+.floating-agent-drawer .markdown-body code {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: var(--agent-code-color) !important;
+  padding: 0.2em 0.4em !important;
+  border-radius: 4px !important;
+  font-size: 85% !important;
+  font-family: monospace !important;
+}
+
+/* 代码块美化 (如果有) */
+.floating-agent-drawer .markdown-body pre {
+  background-color: #282c34 !important; /* 暗色代码块 */
+  padding: 12px !important;
+  border-radius: 8px !important;
+  overflow: auto !important;
+  margin: 10px 0 !important;
+}
+.floating-agent-drawer .markdown-body pre code {
+  background-color: transparent !important;
+  color: #abb2bf !important; /* 暗色代码字体颜色 */
+  padding: 0 !important;
+  font-size: 13px !important;
+}
